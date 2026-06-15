@@ -1,0 +1,94 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Novidades da semana</p>
+    <h1>Escolhas certeiras para renovar seu estilo</h1>
+    <p>
+      Explore eletrônicos, joias e moda com detalhes completos, preços claros e uma experiência
+      de compra simples do começo ao fim.
+    </p>
+    <a [routerLink]="authService.isLoggedIn() ? '/minha-conta' : '/login'" class="hero__action">
+      {{ authService.isLoggedIn() ? 'Ver minha conta' : 'Entrar na loja' }}
+    </a>
+  </div>
+
+  <div class="hero__panel" aria-label="Produtos em destaque">
+    <span>Mais bem avaliados</span>
+    @for (product of featuredProducts(); track product.id) {
+      <a [routerLink]="['/produto', product.id]" class="featured-product">
+        <img [src]="product.image" [alt]="product.title" />
+        <div>
+          <strong>{{ product.title }}</strong>
+          <small>{{ product.rating.rate }} estrelas</small>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="store-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Catálogo</p>
+      <h2>Produtos disponíveis</h2>
+    </div>
+
+    <label class="search-box">
+      <span>Buscar</span>
+      <input
+        type="search"
+        placeholder="Nome ou categoria"
+        [value]="searchTerm()"
+        (input)="updateSearch($event)"
+      />
+    </label>
+  </div>
+
+  <div class="category-tabs" aria-label="Categorias">
+    <button
+      type="button"
+      [class.active]="selectedCategory() === 'all'"
+      (click)="selectCategory('all')"
+    >
+      Todos
+    </button>
+
+    @for (category of categories(); track category) {
+      <button
+        type="button"
+        [class.active]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ categoryLabel(category) }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="status">Carregando produtos...</div>
+  } @else if (error()) {
+    <div class="status status--error">{{ error() }}</div>
+  } @else {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <a [routerLink]="['/produto', product.id]" class="product-card">
+          <div class="product-card__image">
+            <img [src]="product.image" [alt]="product.title" />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">{{ categoryLabel(product.category) }}</span>
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="product-card__footer">
+              <strong>{{ product.price | currency: 'USD' }}</strong>
+              <span [ngClass]="{ 'rating--strong': product.rating.rate >= 4 }" class="rating">
+                {{ product.rating.rate }} ({{ product.rating.count }})
+              </span>
+            </div>
+          </div>
+        </a>
+      } @empty {
+        <div class="status">Nenhum produto encontrado para essa busca.</div>
+      }
+    </div>
+  }
+</section>

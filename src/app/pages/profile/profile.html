@@ -1,0 +1,70 @@
+<section class="profile-page">
+  <div class="profile-heading">
+    <div>
+      <p class="eyebrow">Minha conta</p>
+      <h1>Dados cadastrados</h1>
+    </div>
+
+    <button type="button" (click)="logout()">Sair</button>
+  </div>
+
+  @if (loading()) {
+    <div class="status">Atualizando dados da conta...</div>
+  }
+
+  @if (user(); as user) {
+    <div class="profile-grid">
+      <article class="profile-card profile-card--main">
+        <span class="avatar">{{ user.name.firstname.charAt(0) }}{{ user.name.lastname.charAt(0) }}</span>
+        <div>
+          <h2>{{ user.name.firstname | titlecase }} {{ user.name.lastname | titlecase }}</h2>
+          <p>{{ user.email }}</p>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <h3>Acesso</h3>
+        <dl>
+          <div>
+            <dt>Usuário</dt>
+            <dd>{{ user.username }}</dd>
+          </div>
+          <div>
+            <dt>ID da conta</dt>
+            <dd>#{{ user.id }}</dd>
+          </div>
+          <div>
+            <dt>Telefone</dt>
+            <dd>{{ user.phone }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="profile-card">
+        <h3>Endereço</h3>
+        <dl>
+          <div>
+            <dt>Rua</dt>
+            <dd>{{ user.address.street | titlecase }}, {{ user.address.number }}</dd>
+          </div>
+          <div>
+            <dt>Cidade</dt>
+            <dd>{{ user.address.city | titlecase }}</dd>
+          </div>
+          <div>
+            <dt>CEP</dt>
+            <dd>{{ user.address.zipcode }}</dd>
+          </div>
+          <div>
+            <dt>Coordenadas</dt>
+            <dd>{{ user.address.geolocation.lat }}, {{ user.address.geolocation.long }}</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  } @else {
+    <div class="status">
+      Nenhum usuário carregado. <a routerLink="/login">Entrar novamente</a>
+    </div>
+  }
+</section>

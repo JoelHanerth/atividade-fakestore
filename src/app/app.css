@@ -1,0 +1,126 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  min-height: 82px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 max(24px, calc((100vw - 1180px) / 2));
+  border-top: 6px solid #172033;
+  border-bottom: 1px solid rgba(215, 222, 234, 0.95);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  color: #172033;
+  text-decoration: none;
+}
+
+.brand span {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #1f6f8b;
+  font-weight: 900;
+}
+
+.brand div {
+  display: grid;
+  gap: 2px;
+}
+
+.brand strong {
+  font-size: 1.16rem;
+}
+
+.brand small {
+  color: #697586;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+nav a,
+.bag-indicator {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #4e5969;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bag-indicator {
+  color: #ffffff;
+  background: #172033;
+}
+
+nav a:hover,
+nav a.active {
+  color: #172033;
+  background: #e9f2f6;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  min-height: calc(100vh - 152px);
+  margin: 0 auto;
+}
+
+.site-footer {
+  display: flex;
+  min-height: 70px;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 max(24px, calc((100vw - 1180px) / 2));
+  border-top: 1px solid #dfe6f0;
+  color: #697586;
+  background: #ffffff;
+  font-size: 0.9rem;
+}
+
+.site-footer span:first-child {
+  color: #172033;
+  font-weight: 900;
+}
+
+@media (max-width: 620px) {
+  .site-header,
+  .site-footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .brand strong {
+    display: none;
+  }
+
+  nav a {
+    padding: 9px 10px;
+    font-size: 0.92rem;
+  }
+
+  .brand small,
+  .bag-indicator {
+    display: none;
+  }
+
+  .site-footer {
+    align-items: start;
+    flex-direction: column;
+    justify-content: center;
+  }
+}

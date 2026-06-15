@@ -1,0 +1,46 @@
+<a routerLink="/" class="back-link">Voltar ao catálogo</a>
+
+@if (loading()) {
+  <section class="status">Carregando produto...</section>
+} @else if (error()) {
+  <section class="status status--error">{{ error() }}</section>
+} @else if (product(); as product) {
+  <section class="product-detail">
+    <div class="product-detail__image">
+      <img [src]="product.image" [alt]="product.title" />
+    </div>
+
+    <article class="product-detail__info">
+      <span class="category">{{ categoryLabel(product.category) }}</span>
+      <h1>{{ product.title }}</h1>
+      <p class="description">{{ product.description }}</p>
+
+      <div class="purchase-panel">
+        <div>
+          <span>Preço</span>
+          <strong>{{ product.price | currency: 'USD' }}</strong>
+        </div>
+        <button type="button">Adicionar ao carrinho</button>
+      </div>
+
+      <dl class="details-list">
+        <div>
+          <dt>Código</dt>
+          <dd>#{{ product.id }}</dd>
+        </div>
+        <div>
+          <dt>Categoria</dt>
+          <dd>{{ categoryLabel(product.category) }}</dd>
+        </div>
+        <div>
+          <dt>Avaliação</dt>
+          <dd>{{ product.rating.rate }} de 5</dd>
+        </div>
+        <div>
+          <dt>Total de avaliações</dt>
+          <dd>{{ product.rating.count }}</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+}
